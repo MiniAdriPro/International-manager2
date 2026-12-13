@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- MENU PRINCIPAL -->
+    <section id="menuPrincipal" class="pantalla">
+        <div class="logo">IM</div>
+        <p class="subtitle">THE FOOTBALL MANAGEMENT GAME</p>
+        <h1>INTERNATIONAL<br>MANAGER</h1>
+        <p class="description">Tu fútbol. Tus clubes. Tu historia.</p>
+
+        <div class="buttons">
+            <button class="primary" onclick="crearCarrera()">CREAR CARRERA</button>
+            <button onclick="cargarCarrera()">CARGAR CARRERA</button>
+            <button onclick="continuarCarrera()">CONTINUAR CARRERA</button>
+            <button onclick="ajustes()">AJUSTES</button>
+            <button onclick="cuenta()">CUENTA</button>
+        </div>
+
+        <footer>INTERNATIONAL MANAGER · VERSIÓN 1.0</footer>
+    </section>
+
+    <!-- CREAR ENTRENADOR -->
+    <section id="crearEntrenador" class="pantalla oculta">
+        <h2>NUEVA CARRERA</h2>
+        <p class="description">Crea tu perfil de entrenador</p>
+
+        <div class="formulario">
+            <label for="nombreEntrenador">Nombre del entrenador</label>
+            <input id="nombreEntrenador" type="text"
+                   placeholder="Introduce tu nombre">
+
+            <label for="nacionalidad">Nacionalidad</label>
+            <select id="nacionalidad">
+                <option value="España">🇪🇸 España</option>
+                <option value="Portugal">🇵🇹 Portugal</option>
+                <option value="Inglaterra">🏴 Inglaterra</option>
+                <option value="Francia">🇫🇷 Francia</option>
+                <option value="Alemania">🇩🇪 Alemania</option>
+                <option value="Italia">🇮🇹 Italia</option>
+                <option value="Brasil">🇧🇷 Brasil</option>
+                <option value="Argentina">🇦🇷 Argentina</option>
+                <option value="Países Bajos">🇳🇱 Países Bajos</option>
+                <option value="Otra">Otra nacionalidad</option>
+            </select>
+
+            <button class="primary" onclick="guardarEntrenador()">CONTINUAR</button>
+            <button onclick="volverMenu()">VOLVER</button>
+        </div>
+    </section>
+
+    <!-- SELECCIONAR LIGA -->
+    <section id="seleccionarLiga" class="pantalla oculta">
+        <h2>SELECCIONAR LIGA</h2>
+        <p class="description">Elige dónde quieres comenzar tu carrera</p>
+
+        <div id="listaLigas" class="lista-ligas"></div>
+
+        <button onclick="mostrarPantalla('crearEntrenador')">VOLVER</button>
+    </section>
+
+    <!-- SELECCIONAR CLUB -->
+    <section id="seleccionarClub" class="pantalla oculta">
+        <h2>SELECCIONAR CLUB</h2>
+        <p id="ligaElegidaTexto" class="description">Elige tu próximo destino</p>
+
+        <div id="clubSeleccionado" class="description">
+            Ningún club seleccionado
+        </div>
+
+        <div id="listaClubes" class="lista-clubes"></div>
+
+        <button class="primary" onclick="confirmarClub()">CONTINUAR</button>
+        <button onclick="mostrarPantalla('seleccionarLiga')">VOLVER A LAS LIGAS</button>
+    </section>
+
+    <!-- PANTALLA DE PLANTILLA -->
+    <section id="pantallaPlantilla" class="pantalla oculta">
+
+        <div class="cabecera-plantilla">
+            <button class="boton-volver" onclick="mostrarPantalla('menuCarrera')">
+                ← VOLVER
+            </button>
+
+            <div>
+                <h1 id="nombreClubPlantilla">Plantilla</h1>
+                <p>GESTIÓN DE LA PLANTILLA</p>
+            </div>
+        </div>
+
+        <div class="informacion-tactica">
+            <div>
+                <span>FORMACIÓN</span>
+                <strong id="formacionActual">4-3-3</strong>
+            </div>
+
+            <div>
+                <span>JUGADORES</span>
+                <strong id="contadorJugadores">0</strong>
+            </div>
+        </div>
+
+        <p id="mensajeCambio" class="mensaje-cambio">
+            Selecciona un jugador y después otro para intercambiarlos.
+        </p>
+
+        <div class="gestion-plantilla">
+            <div class="zona-campo">
+                <h2>ONCE INICIAL</h2>
+
+                <div class="campo-futbol">
+                    <div class="linea-centro"></div>
+                    <div class="circulo-central"></div>
+                    <div class="area-superior"></div>
+                    <div class="area-inferior"></div>
+
+                    <div id="onceInicial" class="once-inicial"></div>
+                </div>
+            </div>
+
+            <aside class="zona-banquillo">
+                <h2>BANQUILLO</h2>
+                <div id="listaSuplentes" class="lista-suplentes"></div>
+            </aside>
+        </div>
+
+        <div class="leyenda-plantilla">
+            <span><i class="punto-titular"></i> Titular</span>
+            <span><i class="punto-suplente"></i> Suplente</span>
+            <span><i class="punto-seleccionado"></i> Seleccionado</span>
+        </div>
+
+        <div class="botones-plantilla">
+            <button class="primary" onclick="iniciarCarrera()">
+                COMENZAR CARRERA
+            </button>
+        </div>
+    </section>
+
+    <!-- MENU PRINCIPAL DE LA CARRERA -->
+    <section id="menuCarrera" class="pantalla oculta">
+
+        <header class="cabecera-carrera">
+            <div class="logo-pequeno">IM</div>
+
+            <div class="datos-carrera">
+                <strong id="clubMenuNombre">MI CLUB</strong>
+                <span id="ligaMenuNombre">LIGA</span>
+            </div>
+
+            <div class="temporada">2026/27</div>
+        </header>
+
+        <div class="entrenador-carrera">
+            <span>ENTRENADOR</span>
+            <strong id="entrenadorMenuNombre">Entrenador</strong>
+            <small id="entrenadorMenuNacionalidad">España</small>
+        </div>
+
+        <div class="resumen-carrera">
+            <div class="dato-resumen">
+                <span>JORNADA</span>
+                <strong>1</strong>
+            </div>
+
+            <div class="dato-resumen">
+                <span>POSICIÓN</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="dato-resumen">
+                <span>PUNTOS</span>
+                <strong>0</strong>
+            </div>
+        </div>
+
+        <div class="proximo-partido">
+            <h3>PRÓXIMO PARTIDO</h3>
+
+            <div class="partido-equipos">
+                <div class="equipo-partido">
+                    <div class="escudo-partido" id="escudoMiClub">CLUB</div>
+                    <strong id="nombreMiClub">Mi club</strong>
+                </div>
+
+                <div class="vs">VS</div>
+
+                <div class="equipo-partido">
+                    <div class="escudo-partido" id="escudoRival">RIVAL</div>
+                    <strong id="nombreRival">Próximo rival</strong>
+                </div>
+            </div>
+
+            <p>Jornada 1 · Temporada 2026/27</p>
+        </div>
+
+        <h3 class="titulo-seccion">GESTIÓN DEL CLUB</h3>
+
+        <div class="menu-opciones">
+
+            <button class="opcion-carrera principal-opcion"
+                    onclick="abrirSeccion('partido')">
+                <span class="icono-opcion">⚽</span>
+                <span>
+                    <strong>JUGAR PARTIDO</strong>
+                    <small>Disputa el próximo encuentro</small>
+                </span>
+                <span class="flecha-opcion">›</span>
+            </button>
+
+            <button class="opcion-carrera" onclick="abrirSeccion('plantilla')">
+                <span class="icono-opcion">👥</span>
+                <span>
+                    <strong>PLANTILLA</strong>
+                    <small>Consulta y organiza tus jugadores</small>
+                </span>
+                <span class="flecha-opcion">›</span>
+            </button>
+
+            <button class="opcion-carrera" onclick="abrirSeccion('calendario')">
+                <span class="icono-opcion">📅</span>
+                <span>
+                    <strong>CALENDARIO</strong>
+                    <small>Próximos partidos</small>
+                </span>
+                <span class="flecha-opcion">›</span>
+            </button>
+
+            <button class="opcion-carrera" onclick="abrirSeccion('clasificacion')">
+                <span class="icono-opcion">🏆</span>
+                <span>
+                    <strong>CLASIFICACIÓN</strong>
+                    <small>Tabla de la competición</small>
+                </span>
+                <span class="flecha-opcion">›</span>
+            </button>
+
+            <button class="opcion-carrera" onclick="abrirSeccion('fichajes')">
+                <span class="icono-opcion">🔄</span>
+                <span>
+                    <strong>FICHAJES</strong>
+                    <small>Mercado de transferencias</small>
+                </span>
+                <span class="flecha-opcion">›</span>
+            </button>
+
+            <button class="opcion-carrera" onclick="abrirSeccion('finanzas')">
+                <span class="icono-opcion">💰</span>
+                <span>
+                    <strong>FINANZAS</strong>
+                    <small>Economía del club</small>
+                </span>
+                <span class="flecha-opcion">›</span>
+            </button>
+
+            <button class="opcion-carrera" onclick="abrirSeccion('estadisticas')">
+                <span class="icono-opcion">📊</span>
+                <span>
+                    <strong>ESTADÍSTICAS</strong>
+                    <small>Datos de la temporada</small>
+                </span>
+                <span class="flecha-opcion">›</span>
+            </button>
+
+            <button class="opcion-carrera" onclick="abrirSeccion('noticias')">
+                <span class="icono-opcion">📰</span>
+                <span>
+                    <strong>NOTICIAS</strong>
+                    <small>Actualidad del club</small>
+                </span>
+                <span class="flecha-opcion">›</span>
+            </button>
+
+        </div>
+
+        <button class="boton-salir" onclick="volverMenu()">
+            VOLVER AL MENU PRINCIPAL
+        </button>
+    </section>
+
+    <!-- PANTALLA DE ALINEACIONES DEL PARTIDO -->
+    <section id="pantallaPartido" class="pantalla oculta pantalla-partido">
+
+        <header class="cabecera-partido">
+            <button class="boton-volver" onclick="mostrarPantalla('menuCarrera')">
+                ← VOLVER
+            </button>
+
+            <div>
+                <h1>PRÓXIMO PARTIDO</h1>
+                <p>ALINEACIONES TITULARES · 4-3-3</p>
+            </div>
+        </header>
+
+        <div class="marcador-previo">
+
+            <div class="equipo-previo">
+                <div class="escudo-previo" id="escudoLocalPartido">CLUB</div>
+                <strong id="equipoLocalPartido">Mi club</strong>
+            </div>
+
+            <div class="vs-previo">VS</div>
+
+            <div class="equipo-previo">
+                <div class="escudo-previo" id="escudoVisitantePartido">RIVAL</div>
+                <strong id="equipoVisitantePartido">Rival</strong>
+            </div>
+
+        </div>
+
+        <div class="alineaciones-partido">
+
+            <article class="panel-alineacion">
+                <h2>TU EQUIPO</h2>
+
+                <div class="campo-partido">
+                    <div class="campo-partido-linea"></div>
+                    <div class="campo-partido-circulo"></div>
+                    <div id="onceLocalPartido" class="once-partido"></div>
+                </div>
+            </article>
+
+            <article class="panel-alineacion">
+                <h2>RIVAL</h2>
+
+                <div class="campo-partido campo-rival">
+                    <div class="campo-partido-linea"></div>
+                    <div class="campo-partido-circulo"></div>
+                    <div id="onceVisitantePartido" class="once-partido"></div>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="aviso-partido">
+            Estas son las alineaciones titulares de ambos equipos.
+            La simulación del encuentro se añadirá en el siguiente paso.
+        </p>
+
+        <button class="primary boton-simular-proximamente" disabled>
+            SIMULAR · PRÓXIMAMENTE
+        </button>
+
+    </section>
+
+    <!-- PANTALLA PROVISIONAL DE SECCIONES -->
+    <section id="pantallaSeccion" class="pantalla oculta">
+        <h2 id="tituloSeccion">SECCIÓN</h2>
+
+        <p id="descripcionSeccion" class="description">
+            Próximamente
+        </p>
+
+        <button class="primary" onclick="mostrarPantalla('menuCarrera')">
+            VOLVER AL CLUB
+        </button>
+    </section>
+
+    <script src="jugadores.js"></script>
+    <script src="game.js"></script>
+
+</body>
+</html>
